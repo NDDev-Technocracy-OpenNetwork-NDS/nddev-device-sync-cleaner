@@ -1,0 +1,23 @@
+# The repository's check through the CI library nddev-ci: a pull request runs `just check`
+# and `just test`, a push to dev `just verify`, on GitHub's runners (a public repository).
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, edited]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@50635c46b9d4ac654582ce7fcd0d622da47a0040 # v0.6.210
+    permissions:
+      contents: read
+    with:
+      python-version: 3.15.2
+      rust-version: 1.100.1
+      rust-components: clippy,rustfmt
+      tool-assets: .github/ci-tools.json
